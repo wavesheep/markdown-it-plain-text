@@ -11,6 +11,9 @@
   ],
   "repository": "wavesheep/markdown-it-plain-text.git",
   "homepage": "https://github.com/wavesheep/markdown-it-plain-text#readme",
+  "bugs": {
+    "url": "https://github.com/wavesheep/markdown-it-plain-text/issues"
+  },
   "main": "index.js",
   "scripts": {
     "test": "jest",
