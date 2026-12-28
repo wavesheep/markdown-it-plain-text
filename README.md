@@ -49,16 +49,22 @@ md.plainText
 const md = window.markdownit().use(window.markdownItPlainTextPlugin);
 ```
 
-### Typescript
-If you load the script in ts, you will get the ts(2339) error. You can fix it with
+### TypeScript
+
+Call the plugin directly so TypeScript knows that this instance has an optional
+`plainText` property. Read it after rendering. It is undefined before the first
+render.
+
 ```ts
-(md as any).plainText
+import MarkdownIt = require("markdown-it");
+import plainText = require("markdown-it-plain-text");
+
+const md = new MarkdownIt();
+plainText(md);
+md.render("Hello **world**");
+const text = md.plainText ?? "";
 ```
-or
-```ts
-// @ts-ignore
-md.plainText
-```
+
 ## Generation rule
 
 1. extract `text`, `fence`, `html_block`, `code_block`,`code_inline`, `html_inline`,  `emoji` content directly
